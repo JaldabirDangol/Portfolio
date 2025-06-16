@@ -4,7 +4,7 @@ import { FaGithub, FaLinkedin, FaXTwitter } from 'react-icons/fa6';
 
 const HeroSection = () => {
   return (
-    <div className='max-w-7xl mx-auto py-6 md:px-16 flex justify-between mt-[100px] bg-dark h-full rounded-2xl'>
+    <div className=' bg-dark rounded-3xl max-w-7xl mx-auto py-6 md:px-16 flex justify-between mt-[100px]  h-full '>
         <div className='flex flex-col gap-4 pt-16'>
                 <h2 className='text-gray-300 text-5xl'>
                     Hi, I'm Babu Jaldabir Dangol
@@ -69,6 +69,9 @@ const HeroSection = () => {
     alt="Profile Picture"
   />
 </div>
+
+
+
 
     </div>
   )
