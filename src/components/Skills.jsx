@@ -31,26 +31,26 @@ const Skills = () => {
 ]
 
 const allSkills = [
-  { name: "JavaScript", icon: <SiJavascript className="w-16 h-16 text-yellow-300" />, category: "Programming Languages" },
-  { name: "TypeScript", icon: <SiTypescript className="w-16 h-16 text-blue-500" />, category: "Programming Languages" },
-  { name: "HTML", icon: <SiHtml5 className="w-16 h-16 text-orange-500" />, category: "Frontend" },
-  { name: "CSS", icon: <SiCss3 className="w-16 h-16 text-blue-400" />, category: "Frontend" },
+  { name: "JavaScript", icon: <SiJavascript className="w-14 h-14 text-yellow-300" />, category: "Programming Languages" },
+  { name: "TypeScript", icon: <SiTypescript className="w-14 h-14 text-blue-500" />, category: "Programming Languages" },
+  { name: "HTML", icon: <SiHtml5 className="w-14 h-14 text-orange-500" />, category: "Frontend" },
+  { name: "CSS", icon: <SiCss3 className="w-14 h-14 text-blue-400" />, category: "Frontend" },
 
-  { name: "React", icon: <SiReact className="w-16 h-16 text-sky-400" />, category: "Frontend" },
-  { name: "Redux", icon: <SiRedux className="w-16 h-16 text-purple-500" />, category: "Frontend" },
-  { name: "Tailwind CSS", icon: <SiTailwindcss className="w-16 h-16 text-cyan-400" />, category: "Frontend" },
+  { name: "React", icon: <SiReact className="w-14 h-14 text-sky-400" />, category: "Frontend" },
+  { name: "Redux", icon: <SiRedux className="w-14 h-14 text-purple-500" />, category: "Frontend" },
+  { name: "Tailwind CSS", icon: <SiTailwindcss className="w-14 h-14 text-cyan-400" />, category: "Frontend" },
 
-  { name: "Node.js", icon: <SiNodedotjs className="w-16 h-16 text-green-600" />, category: "Backend" },
-  { name: "Express.js", icon: <SiExpress className="w-16 h-16 text-gray-300" />, category: "Backend" },
+  { name: "Node.js", icon: <SiNodedotjs className="w-14 h-14 text-green-600" />, category: "Backend" },
+  { name: "Express.js", icon: <SiExpress className="w-14 h-14 text-gray-300" />, category: "Backend" },
 
-  { name: "MongoDB", icon: <SiMongodb className="w-16 h-16 text-green-500" />, category: "Databases" },
-  { name: "PostgreSQL", icon: <SiPostgresql className="w-16 h-16 text-blue-600" />, category: "Databases" },
+  { name: "MongoDB", icon: <SiMongodb className="w-14 h-14 text-green-500" />, category: "Databases" },
+  { name: "PostgreSQL", icon: <SiPostgresql className="w-14 h-14 text-blue-600" />, category: "Databases" },
 
-  { name: "Git", icon: <SiGit className="w-16 h-16 text-orange-400" />, category: "Tools & Platform" },
-  { name: "GitHub", icon: <SiGithub className="w-16 h-16 text-gray-100" />, category: "Tools & Platform" },
-  { name: "Postman", icon: <SiPostman className="w-16 h-16 text-orange-500" />, category: "Tools & Platform" },
-  { name: "Vercel", icon: <SiVercel className="w-16 h-16 text-white" />, category: "Tools & Platform" },
- { name: "Prisma", icon: <SiPrisma className="w-16 h-16 text-teal-500" /> ,category: "Databases" },
+  { name: "Git", icon: <SiGit className="w-14 h-14 text-orange-400" />, category: "Tools & Platform" },
+  { name: "GitHub", icon: <SiGithub className="w-14 h-14 text-gray-100" />, category: "Tools & Platform" },
+  { name: "Postman", icon: <SiPostman className="w-14 h-14 text-orange-500" />, category: "Tools & Platform" },
+  { name: "Vercel", icon: <SiVercel className="w-14 h-14 text-white" />, category: "Tools & Platform" },
+ { name: "Prisma", icon: <SiPrisma className="w-14 h-14 text-teal-500" /> ,category: "Databases" },
 ];
 
 const filteredSkills = selected === "All Skills" ? allSkills  : 

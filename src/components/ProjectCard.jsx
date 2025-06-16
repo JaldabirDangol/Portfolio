@@ -1,0 +1,71 @@
+const ProjectCard = ({ title, description, features, imageUrl, index, githubUrl, liveUrl }) => {
+  const isImageOnRight = index % 2 === 0; 
+
+  return (
+    <div className={`flex flex-col md:flex-row w-full gap-4 mt-2 ${isImageOnRight ? '' : 'md:flex-row-reverse'}`}>
+   
+      <div className='flex flex-col p-4 bg-dark py-2 rounded-2xl flex-1'>
+        <h2 className='text-3xl text-blue-300 py-2'>{title}</h2>
+        <div className='mt-1'>
+          <p>
+            {description}
+            <br />
+            {features && features.length > 0 && (
+              <>
+                Key Features:
+                <ul className="list-disc list-inside space-y-1 text-white/90">
+                  {features.map((feature, i) => (
+                    <li key={i}>{feature}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </p>
+          <div className="flex gap-4 mt-4">
+            {githubUrl && (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-gray-700 rounded-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors duration-200"
+              >
+                <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fillRule="evenodd"
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.83 9.504.475.083.677-.217.677-.484 0-.233-.007-.866-.012-1.72C6.936 18.05 6.3 16.593 6.3 16.593c-.487-1.244-1.185-1.574-1.185-1.574-.972-.66.074-.647.074-.647 1.077.076 1.649 1.107 1.649 1.107.955 1.644 2.506 1.166 3.123.89.096-.696.374-1.166.676-1.43c-2.383-.257-4.87-1.192-4.87-5.304 0-1.166.41-2.11 1.09-2.85-.104-.254-.475-1.352.104-2.812 0 0 .89-.286 2.912 1.096A10.256 10.256 0 0112 4.974c.954.004 1.907.135 2.793.407 2.022-1.382 2.91-1.096 2.91-1.096.58 1.46.21 2.558.105 2.812.68.74 1.089 1.684 1.089 2.85 0 4.12-2.492 5.045-4.88 5.297.388.337.736.963.736 1.947 0 1.41-.012 2.544-.012 2.896 0 .267.202.57.682.482C21.13 20.198 24 16.442 24 12.017 24 6.484 19.522 2 14 2h-2z"
+                    clipRule="evenodd"
+                  />
+                </svg>
+                GitHub
+              </a>
+            )}
+            {liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200"
+              >
+                <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                  <path fillRule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3.354 3.354a2 2 0 01-2.828-2.828L10 6l.293.293.707-.707L10 4.586zM4.586 12.586a2 2 0 112.828-2.828l3.354 3.354a2 2 0 01-2.828 2.828L10 14l-.293-.293-.707.707L10 15.414z" clipRule="evenodd"></path>
+                  <path fillRule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zM2 10a8 8 0 1116 0 8 8 0 01-16 0z" clipRule="evenodd"></path>
+                </svg>
+                Live Demo
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="h-auto max-h-[400px] flex-1 rounded-2xl overflow-hidden">
+        <img
+          className="w-full h-full object-cover"
+          src={imageUrl}
+          alt={`Image for ${title}`}
+        />
+      </div>
+    </div>
+  );
+};
+
+export default ProjectCard;
