@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { IoChevronForwardCircle } from "react-icons/io5";
 import { IoChevronBackCircle } from "react-icons/io5";
+import {motion} from "motion/react"
 
 const ProjectCard = ({
   title,
@@ -12,6 +13,30 @@ const ProjectCard = ({
   liveUrl,
 }) => {
   const isImageOnRight = index % 2 === 0;
+  const imageVariants = {
+  hidden: {
+    opacity: 0,
+    scale: 0.9,
+    y: 30,
+  },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: "easeOut",
+    },
+  },
+};
+   const textVariants = {
+    hidden: { opacity: 0, x: 20 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.6, ease: "easeOut" },
+    },
+  };
 
   const [i, setI] = useState(0);
 
@@ -30,9 +55,13 @@ const ProjectCard = ({
       }`}
     >
       <div className="flex flex-col p-4 bg-dark py-2 rounded-2xl flex-1">
-        <h2 className="text-3xl text-blue-300 py-2">{title}</h2>
+        <motion.h2 variants={textVariants}   initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }} className="text-3xl text-blue-300 py-2">{title}</motion.h2>
         <div className="mt-1">
-          <p>
+          <motion.p variants={textVariants}   initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}>
             {description}
             <br />
             {features && features.length > 0 && (
@@ -45,7 +74,7 @@ const ProjectCard = ({
                 </ul>
               </>
             )}
-          </p>
+          </motion.p>
           <div className="flex gap-4 mt-4">
             {githubUrl && (
               <a
@@ -108,11 +137,15 @@ const ProjectCard = ({
        <IoChevronBackCircle />
         </button>
 
-        <img
-          className="w-full h-full object-cover "
-          src={imageSrc[i]}
-          alt={`Image for ${title}`}
-        />
+       <motion.img
+  variants={imageVariants}
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true, amount: 0.2 }}
+  className="w-full h-full object-cover"
+  src={imageSrc[i]}
+  alt={`Image for ${title}`}
+/>
         <button
           onClick={nextImage}
           className="absolute top-1/2 right-1 transform -translate-y-1/2 bg-black bg-opacity-50 text-white rounded-2xl "

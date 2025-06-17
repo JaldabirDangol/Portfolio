@@ -1,91 +1,166 @@
-import { useState } from "react"
+import { useState } from "react";
 import SingleSkill from "./SingleSkill";
 import {
-  SiJavascript,
-  SiTypescript,
-  SiHtml5,
-  SiCss3,
-  SiReact,
-  SiRedux,
-  SiTailwindcss,
-  SiNodedotjs,
-  SiExpress,
-  SiMongodb,
-  SiPostgresql,
-  SiGit,
-  SiGithub,
-  SiPostman,
-  SiVercel,
-  SiPrisma
+  SiJavascript, SiTypescript, SiHtml5, SiCss3, SiReact, SiRedux,
+  SiTailwindcss, SiNodedotjs, SiExpress, SiMongodb, SiPostgresql,
+  SiGit, SiGithub, SiPostman, SiVercel, SiPrisma
 } from "react-icons/si";
+import { motion } from "framer-motion";
 
 const Skills = () => {
-    const [selected,setSelected] = useState("All Skills");
+  const [selected, setSelected] = useState("All Skills");
+
+  const textVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: "easeOut" },
+    },
+  };
+
+  const outerDivVariants = {
+    hidden: { opacity: 0, x: -10 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.6, ease: "easeOut" },
+    },
+  };
+
+  const buttonContainerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const buttonItemVariants = {
+    hidden: { opacity: 0, y: 10 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.4 },
+    },
+  };
+
+  const skillContainerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.07,
+      },
+    },
+  };
+
+  const skillItemVariants = {
+    hidden: { opacity: 0, scale: 0.8 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      transition: { duration: 0.3 },
+    },
+  };
+
   const skillHeadings = [
-  { name: "All Skills" },
-  { name: "Programming Languages" },
-  { name: "Frontend" },
-  { name: "Backend" },
-  { name: "Databases" },
-  { name: "Tools & Platform" }
-]
+    { name: "All Skills" },
+    { name: "Programming Languages" },
+    { name: "Frontend" },
+    { name: "Backend" },
+    { name: "Databases" },
+    { name: "Tools & Platform" },
+  ];
 
-const allSkills = [
-  { name: "JavaScript", icon: <SiJavascript className="w-14 h-14 text-yellow-300" />, category: "Programming Languages" },
-  { name: "TypeScript", icon: <SiTypescript className="w-14 h-14 text-blue-500" />, category: "Programming Languages" },
-  { name: "HTML", icon: <SiHtml5 className="w-14 h-14 text-orange-500" />, category: "Frontend" },
-  { name: "CSS", icon: <SiCss3 className="w-14 h-14 text-blue-400" />, category: "Frontend" },
+  const allSkills = [
+    { name: "JavaScript", icon: <SiJavascript className="w-14 h-14 text-yellow-300" />, category: "Programming Languages" },
+    { name: "TypeScript", icon: <SiTypescript className="w-14 h-14 text-blue-500" />, category: "Programming Languages" },
+    { name: "HTML", icon: <SiHtml5 className="w-14 h-14 text-orange-500" />, category: "Frontend" },
+    { name: "CSS", icon: <SiCss3 className="w-14 h-14 text-blue-400" />, category: "Frontend" },
+    { name: "React", icon: <SiReact className="w-14 h-14 text-sky-400" />, category: "Frontend" },
+    { name: "Redux", icon: <SiRedux className="w-14 h-14 text-purple-500" />, category: "Frontend" },
+    { name: "Tailwind CSS", icon: <SiTailwindcss className="w-14 h-14 text-cyan-400" />, category: "Frontend" },
+    { name: "Node.js", icon: <SiNodedotjs className="w-14 h-14 text-green-600" />, category: "Backend" },
+    { name: "Express.js", icon: <SiExpress className="w-14 h-14 text-gray-300" />, category: "Backend" },
+    { name: "MongoDB", icon: <SiMongodb className="w-14 h-14 text-green-500" />, category: "Databases" },
+    { name: "PostgreSQL", icon: <SiPostgresql className="w-14 h-14 text-blue-600" />, category: "Databases" },
+    { name: "Git", icon: <SiGit className="w-14 h-14 text-orange-400" />, category: "Tools & Platform" },
+    { name: "GitHub", icon: <SiGithub className="w-14 h-14 text-gray-100" />, category: "Tools & Platform" },
+    { name: "Postman", icon: <SiPostman className="w-14 h-14 text-orange-500" />, category: "Tools & Platform" },
+    { name: "Vercel", icon: <SiVercel className="w-14 h-14 text-white" />, category: "Tools & Platform" },
+    { name: "Prisma", icon: <SiPrisma className="w-14 h-14 text-teal-500" />, category: "Databases" },
+  ];
 
-  { name: "React", icon: <SiReact className="w-14 h-14 text-sky-400" />, category: "Frontend" },
-  { name: "Redux", icon: <SiRedux className="w-14 h-14 text-purple-500" />, category: "Frontend" },
-  { name: "Tailwind CSS", icon: <SiTailwindcss className="w-14 h-14 text-cyan-400" />, category: "Frontend" },
+  const filteredSkills =
+    selected === "All Skills"
+      ? allSkills
+      : allSkills.filter((skill) => skill.category === selected);
 
-  { name: "Node.js", icon: <SiNodedotjs className="w-14 h-14 text-green-600" />, category: "Backend" },
-  { name: "Express.js", icon: <SiExpress className="w-14 h-14 text-gray-300" />, category: "Backend" },
-
-  { name: "MongoDB", icon: <SiMongodb className="w-14 h-14 text-green-500" />, category: "Databases" },
-  { name: "PostgreSQL", icon: <SiPostgresql className="w-14 h-14 text-blue-600" />, category: "Databases" },
-
-  { name: "Git", icon: <SiGit className="w-14 h-14 text-orange-400" />, category: "Tools & Platform" },
-  { name: "GitHub", icon: <SiGithub className="w-14 h-14 text-gray-100" />, category: "Tools & Platform" },
-  { name: "Postman", icon: <SiPostman className="w-14 h-14 text-orange-500" />, category: "Tools & Platform" },
-  { name: "Vercel", icon: <SiVercel className="w-14 h-14 text-white" />, category: "Tools & Platform" },
- { name: "Prisma", icon: <SiPrisma className="w-14 h-14 text-teal-500" /> ,category: "Databases" },
-];
-
-const filteredSkills = selected === "All Skills" ? allSkills  : 
-allSkills.filter(skill => skill.category === selected);
   return (
-    <div className=' w-full max-w-7xl mx-auto py-6 '>
-          <h1 className='text-gray-200 text-4xl text-center' > Technical Skills</h1>
-        <p className='text-gray-200 text-xl text-center'>Technologies and frameworks I work with</p>
-    
-  <div className="flex justify-between gap-4 flex-wrap py-6">
-  {skillHeadings.map((item) => (
-    <button
-      key={item.name}
-      onClick={() => setSelected(item.name)}
-      className={`px-4 py-2 rounded-lg text-white ${
-        selected === item.name
-          ? "bg-gray-700 "
-          : "bg-dark text-gray-800"
-      }`}
+    <motion.div
+      variants={outerDivVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.3 }}
+      className="w-full max-w-7xl mx-auto py-6"
     >
-      {item.name}
-    </button>
-  ))}
-</div>
+      <motion.h1
+        variants={textVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="text-gray-200 text-4xl text-center"
+      >
+        Technical Skills
+      </motion.h1>
 
-<div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mt-6">
-  {filteredSkills.map(skill => (
-      <SingleSkill key={skill.name} skill={skill}/>
-  ))}
-</div>
+      <motion.p
+        variants={textVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="text-gray-200 text-xl text-center mt-2"
+      >
+        Technologies and frameworks I work with
+      </motion.p>
 
+      <motion.div
+        variants={buttonContainerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="flex justify-between gap-4 flex-wrap py-6"
+      >
+        {skillHeadings.map((item) => (
+          <motion.button
+            key={item.name}
+            variants={buttonItemVariants}
+            onClick={() => setSelected(item.name)}
+            className={`px-4 py-2 rounded-lg text-white ${
+              selected === item.name ? "bg-gray-700" : "bg-dark text-gray-800"
+            }`}
+          >
+            {item.name}
+          </motion.button>
+        ))}
+      </motion.div>
 
+      <motion.div
+        variants={skillContainerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mt-6"
+      >
+        {filteredSkills.map((skill) => (
+          <motion.div key={skill.name} variants={skillItemVariants}>
+            <SingleSkill skill={skill} />
+          </motion.div>
+        ))}
+      </motion.div>
+    </motion.div>
+  );
+};
 
-    </div>
-  )
-}
-
-export default Skills
+export default Skills;

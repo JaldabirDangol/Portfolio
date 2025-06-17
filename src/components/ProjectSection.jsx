@@ -2,8 +2,18 @@ import ProjectCard from "./ProjectCard";
 import fb1 from "../assets/fb1.jpg"
 import fb2 from "../assets/fb2.jpg"
 import fb3 from "../assets/fb3.jpg"
+import {motion} from "motion/react"
 
 const ProjectSection = () => {
+    const textVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: "easeOut" },
+    },
+  };
+  
   const projects = [
     {
       title: "📱 Facebook-clone",
@@ -56,11 +66,15 @@ const ProjectSection = () => {
   return (
     <div className="py-6 text-white max-w-7xl mx-auto flex flex-col">
       <hr className="h-[1px] bg-white w-full" />
-      <h1 className="text-5xl font-bold bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-500 bg-clip-text text-transparent">
+      <motion.h1 variants={textVariants}  initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }} className="text-5xl font-bold bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-500 bg-clip-text text-transparent">
         Recent Work
-      </h1>
+      </motion.h1>
 
-      <p> A collection of projects i have worked on </p>
+      <motion.p variants={textVariants}  initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}> A collection of projects i have worked on </motion.p>
 
       {projects.map((project, index) => (
         <ProjectCard
