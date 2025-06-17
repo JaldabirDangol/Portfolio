@@ -15,7 +15,7 @@ export const ContactMe = () => {
   const inputHandler = (e) => {
     const { name, value } = e.target;
     setformInfo((prev) => ({
-      ...prev,
+      ...prev, 
       [name]: value,
     }));
   };
