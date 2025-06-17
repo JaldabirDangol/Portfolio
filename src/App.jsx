@@ -1,3 +1,4 @@
+import { ContactMe } from './components/ContactMe'
 import HeroSection from './components/HeroSection'
 import Navbar from './components/Navbar'
 import ProjectSection from './components/ProjectSection'
@@ -17,6 +18,7 @@ function App() {
 
            <Skills/>
            <ProjectSection/>
+           <ContactMe/>
   </div>
   )
 }

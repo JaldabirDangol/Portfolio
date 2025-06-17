@@ -6,17 +6,15 @@
 /* Define your custom theme variables using @theme directive */
 @theme {
   /* Original */
-  --color-dark: #100819;
+  --color-dark: #100819;  
   --color-dark-navbar: #0c0c0c;
 
-  /* Slightly Lighter Alternatives */
-  --color-dark-600: #1A0E26;
-  --color-dark-550: #2A1A3B;
-  --color-dark-500: #1F132C; /* Already used in your theme */
+  --color-dark-550: #0e0e0e;
+  --color-deep-magenta: #151515;
+ 
 
   /* Vibrant Dark Backgrounds */
   --color-vibrant-purple: #3D1E6D;
-  --color-deep-magenta: #2C1444;
   --color-indigo-night: #281C3E;
 
   /* Modern Muted Grays */
