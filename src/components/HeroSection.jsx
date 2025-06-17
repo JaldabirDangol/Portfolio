@@ -1,103 +1,153 @@
-import vectorImg  from "../assets/Illustration-Art-PNG-Photo-Image.png"
+import vectorImg from "../assets/Illustration-Art-PNG-Photo-Image.png";
 import { FaGithub, FaLinkedin, FaXTwitter } from 'react-icons/fa6';
 import { Link } from "react-scroll";
-import {motion} from "motion/react"
+import { motion } from "framer-motion"; 
 
 const HeroSection = () => {
 
   const textVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } }
-    }
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } }
+  }
 
-    const buttonVariants = {
-        hidden: { opacity: 0, scale: 0.8 },
-        visible: { opacity: 1, scale: 1, transition: { duration: 0.2, ease: 'easeOut' } },
-        hover: { scale: 1.05 },
-        tap: { scale: 0.95 },
-    };
+  const buttonVariants = {
+    hidden: { opacity: 0, scale: 0.8 },
+    visible: { opacity: 1, scale: 1, transition: { duration: 0.4, ease: 'easeOut' } }, 
+    hover: { scale: 1.05, boxShadow: "0 8px 15px rgba(0, 255, 255, 0.2)" }, 
+    tap: { scale: 0.95 },
+  };
 
   const imageVariants = {
-  hidden: {
-    opacity: 0,
-    x: 100, 
-  },
-  visible: {
-    opacity: 1,
-    x: 0, 
-    transition: {
-      duration: 0.8,
-      ease: "easeOut",
+    hidden: {
+      opacity: 0,
+      x: 100,
     },
-  },
-};
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: {
+        duration: 0.8,
+        ease: "easeOut",
+      },
+    },
+  };
 
-
-  const connectLinks = [ 
-    {link:"https://github.com/JaldabirDangol", icon: <FaGithub />},
-    {link:"https://www.linkedin.com/in/jaldabirdangol/", icon: <FaLinkedin />},
-    {link:"https://x.com/nepaltopup106", icon: <FaXTwitter />}
+  const connectLinks = [
+    { link: "https://github.com/JaldabirDangol", icon: <FaGithub /> },
+    { link: "https://www.linkedin.com/in/jaldabirdangol/", icon: <FaLinkedin /> },
+    { link: "https://x.com/nepaltopup106", icon: <FaXTwitter /> }
   ]
+
   return (
-    <div className=' bg-dark rounded-3xl max-w-7xl w-full mx-auto py-6 px-2 md:px-16 flex flex-col md:flex-row mt-[80px]  h-full '>
-        <div className='flex flex-col gap-4 md:pt-16'>
-            <motion.h2 variants={textVariants} initial="hidden" animate="visible" className='text-gray-300 text-5xl'>
-                    Hi, I'm Babu Jaldabir Dangol
-                </motion.h2>
-               <motion.h3 variants={textVariants} initial="hidden" animate="visible"  className="text-3xl bg-gradient-to-r from-purple-500 via-blue-500 to-black text-transparent bg-clip-text">
-             FullStack Mern Developer
-               </motion.h3>
-  <div className="w-full block md:hidden max-w-[300px] md:max-w-[500px] h-auto ">
- <motion.img
-  variants={imageVariants}
-  initial="hidden"
-  animate="visible"
-  src={vectorImg}
-  alt="Profile Picture"
-  className="w-full h-auto object-contain"
-/>
-</div>
-<motion.p className="text-gray-300 " variants={textVariants} initial="hidden" animate="visible" >
-  MERN stack developer focused on clean UI, 
-  performance,  and <br /> real-world  functionality.
-  Currently working on TypeScript <br />and large-scale   e-commerce projects.
-  I enjoy translating <br /> complex problems   into efficient code and building applications <br /> that scale. 
-  Always exploring new tools and best practices to <br /> improve developer experience and product quality.
-</motion.p>
-         
-         <div className="md:pt-10 flex  gap-6  ">
-     <motion.button variants={buttonVariants} initial="hidden" animate="visible" className="px-6 py-2 text-white text-lg rounded-full cursor-pointer backdrop-blur-md bg-gradient-to-r from-teal-400 via-purple-500 to-indigo-600/80 bg-opacity-20 border border-white/20 shadow-lg">
-    <Link  smooth={true} spy={true}duration={500} offset={-100} to={'Contact'} > Contact </Link>
-</motion.button>
+   
+    <div className='bg-gray-900 border border-gray-800 shadow-xl rounded-3xl max-w-7xl w-full mx-auto py-12 px-4 md:px-16 flex flex-col md:flex-row items-center justify-between mt-[80px]'>
 
-  <motion.button variants={buttonVariants} initial="hidden" animate="visible"  className="px-6 py-2 text-white cursor-pointer text-lg rounded-full backdrop-blur-md bg-gradient-to-r from-teal-400 via-purple-500 to-indigo-600/80 bg-opacity-20 border border-white/20 shadow-lg">
- <Link  smooth={true} spy={true}duration={500} offset={-100} to={'Projects'} > Projects </Link>
-</motion.button>
+      <div className='flex flex-col gap-4 md:pt-16 md:pb-16 text-center md:text-left'>
+        <motion.h2
+          variants={textVariants}
+          initial="hidden"
+          animate="visible"
+          className='text-gray-100 text-4xl md:text-5xl font-bold leading-tight mb-2'
+        >
+          Hi, I'm Babu Jaldabir Dangol
+        </motion.h2>
 
-         </div>
+        <motion.h3
+          variants={textVariants}
+          initial="hidden"
+          animate="visible"
+          className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400 text-transparent bg-clip-text mb-4"
+        >
+          FullStack MERN Developer
+        </motion.h3>
 
-   <div className="flex gap-6 pt-8">
-      {
-        connectLinks.map((item,index)=>{
-          return(
-             <a key={index}  href={item.link}  target="_blank" rel="noopener noreferrer"  className="text-white hover:text-blue-400 text-2xl transition duration-200"> {item.icon}   </a>
-          )
-        })
-      }
-    
-    </div>
-
+        <div className="w-full block md:hidden max-w-[300px] md:max-w-[500px] h-auto mx-auto mb-6">
+          <motion.img
+            variants={imageVariants}
+            initial="hidden"
+            animate="visible"
+            src={vectorImg}
+            alt="Profile Picture"
+            className="w-full h-auto object-contain rounded-xl"
+          />
         </div>
 
-    <div className="w-full hidden md:block max-w-[300px] md:max-w-[500px] h-auto ">
-  <img
-    className="w-full h-auto object-contain"
-    src={vectorImg}
-    alt="Profile Picture"
-  />
-</div>
+        <motion.p
+          className="text-gray-300 leading-relaxed text-base md:text-lg mb-6" 
+          variants={textVariants}
+          initial="hidden"
+          animate="visible"
+        >
+          MERN stack developer focused on clean UI, performance, and real-world functionality.
+          Currently working on TypeScript and large-scale e-commerce projects.
+          I enjoy translating complex problems into efficient code and building applications that scale.
+          Always exploring new tools and best practices to improve developer experience and product quality.
+        </motion.p>
+
+        <div className="flex flex-wrap justify-center md:justify-start gap-4 md:pt-4"> 
+          <motion.button
+            variants={buttonVariants}
+            initial="hidden"
+            animate="visible"
+            whileHover="hover" 
+            whileTap="tap"   
+            className="px-8 py-3 text-white text-lg rounded-full cursor-pointer 
+                       bg-gradient-to-r from-blue-600 to-purple-600 
+                       hover:from-blue-700 hover:to-purple-700 
+                       border border-blue-500 hover:border-blue-600 
+                       shadow-xl transition-all duration-300 ease-in-out"
+          >
+            <Link smooth={true} spy={true} duration={500} offset={-100} to={'Contact'}> Contact </Link>
+          </motion.button>
+
+          <motion.button
+            variants={buttonVariants}
+            initial="hidden"
+            animate="visible"
+            whileHover="hover"
+            whileTap="tap"    
+            className="px-8 py-3 text-white text-lg rounded-full cursor-pointer 
+                       bg-gradient-to-r from-cyan-600 to-teal-600 
+                       hover:from-cyan-700 hover:to-teal-700 
+                       border border-cyan-500 hover:border-cyan-600 
+                       shadow-xl transition-all duration-300 ease-in-out"
+          >
+            <Link smooth={true} spy={true} duration={500} offset={-100} to={'Projects'}> Projects </Link>
+          </motion.button>
+        </div>
+
+        <div className="flex justify-center md:justify-start gap-6 pt-8 pb-4"> 
+          {
+            connectLinks.map((item, index) => {
+              return (
+                <a
+                  key={index}
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-cyan-400 text-4xl transition-colors duration-200"
+                >
+                  {item.icon}
+                </a>
+              )
+            })
+          }
+        </div>
+      </div>
+
+   
+      <div className="w-full hidden md:block max-w-[500px] h-auto "> 
+        <motion.img
+          variants={imageVariants}
+          initial="hidden"
+          animate="visible"
+          src={vectorImg}
+          alt="Profile Picture"
+          className="w-full h-auto object-contain rounded-xl shadow-lg" 
+        />
+      </div>
     </div>
   )
 }
 
-export default HeroSection
+export default HeroSection;

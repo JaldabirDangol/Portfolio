@@ -1,7 +1,6 @@
-import React from 'react'
-import HeroSection from './HeroSection'
 
-const AboutMe = () => {
+
+export const AboutMe = () => {
   return (
     <div >
      <h1 className="text-4xl text-center bg-gradient-to-r from-purple-500 via-blue-500 to-black text-transparent bg-clip-text">

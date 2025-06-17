@@ -1,21 +1,28 @@
 import { motion } from "framer-motion";
 
 const SingleSkill = ({ skill }) => {
-  const Icon = skill.icon;
   const textVariants = {
-    hidden: { opacity: 0, x: -20 },
+    hidden: { opacity: 0, y: 10 }, 
     visible: {
       opacity: 1,
-      x: 0,
+      y: 0,
       transition: { duration: 0.6, ease: "easeOut" },
     },
   };
+
   return (
-    <div className="flex flex-col items-center gap-2 p-3 rounded-lg hover:bg-zinc-700 transition duration-200">
-     {skill.icon}
-      <motion.p variants={textVariants}  initial="hidden"
+    <div className="flex flex-col items-center gap-3 p-4 rounded-xl bg-gray-800 border border-gray-700 shadow-sm 
+                    hover:bg-gray-700 transition duration-300 ease-in-out cursor-pointer group"> 
+      {skill.icon} 
+      <motion.p
+        variants={textVariants}
+        initial="hidden"
         whileInView="visible"
-        viewport={{ once: true }} className="text-sm font-semibold uppercase text-gray-100">{skill.name}</motion.p>
+        viewport={{ once: true }}
+        className="text-base font-semibold uppercase text-white text-center"
+      >
+        {skill.name}
+      </motion.p>
     </div>
   );
 };

@@ -1,8 +1,6 @@
 import { useState } from "react";
-import { IoChevronForwardCircle } from "react-icons/io5";
-import { IoChevronBackCircle } from "react-icons/io5";
-import {motion} from "motion/react"
-
+import { IoChevronForwardCircle, IoChevronBackCircle } from "react-icons/io5";
+import { motion } from "framer-motion"; 
 const ProjectCard = ({
   title,
   description,
@@ -12,25 +10,27 @@ const ProjectCard = ({
   githubUrl,
   liveUrl,
 }) => {
-  const isImageOnRight = index % 2 === 0;
+  const isImageOnRight = index % 2 === 0; 
+  
   const imageVariants = {
-  hidden: {
-    opacity: 0,
-    scale: 0.9,
-    y: 30,
-  },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: "easeOut",
+    hidden: {
+      opacity: 0,
+      scale: 0.9,
+      y: 30,
     },
-  },
-};
-   const textVariants = {
-    hidden: { opacity: 0, x: 20 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+        ease: "easeOut",
+      },
+    },
+  };
+
+  const textVariants = {
+    hidden: { opacity: 0, x: isImageOnRight ? -20 : 20 }, 
     visible: {
       opacity: 1,
       x: 0,
@@ -50,24 +50,36 @@ const ProjectCard = ({
 
   return (
     <div
-      className={`flex flex-col md:flex-row w-full gap-4 mt-2 ${
+      className={`flex flex-col md:flex-row w-full gap-8 my-8 items-center ${ 
         isImageOnRight ? "" : "md:flex-row-reverse"
       }`}
     >
-      <div className="flex flex-col p-4 bg-dark py-2 rounded-2xl flex-1">
-        <motion.h2 variants={textVariants}   initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }} className="text-3xl text-blue-300 py-2">{title}</motion.h2>
+      <div
+        className="flex flex-col p-6 bg-gray-800 rounded-2xl flex-1 shadow-md border border-gray-700" 
+      >
+        <motion.h2
+          variants={textVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="text-4xl text-blue-300 font-bold py-2 mb-2" 
+        >
+          {title}
+        </motion.h2>
         <div className="mt-1">
-          <motion.p variants={textVariants}   initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}>
+          <motion.p
+            variants={textVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="text-gray-200 mb-4" 
+          >
             {description}
-            <br />
             {features && features.length > 0 && (
               <>
-                Key Features:
-                <ul className="list-disc list-inside space-y-1 text-white/90">
+                <br />
+                <p className="mt-4 font-semibold text-gray-100">Key Features:</p> 
+                <ul className="list-disc list-inside space-y-1 text-gray-300"> 
                   {features.map((feature, i) => (
                     <li key={i}>{feature}</li>
                   ))}
@@ -75,13 +87,13 @@ const ProjectCard = ({
               </>
             )}
           </motion.p>
-          <div className="flex gap-4 mt-4">
+          <div className="flex flex-wrap gap-4 mt-6"> 
             {githubUrl && (
               <a
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-gray-700 rounded-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors duration-200"
+                className="inline-flex items-center px-5 py-2 text-base font-medium text-white bg-gray-700 rounded-lg hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-gray-500 transition-colors duration-200 shadow-sm"
               >
                 <svg
                   className="w-5 h-5 mr-2"
@@ -103,7 +115,7 @@ const ProjectCard = ({
                 href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-cyan-700 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200"
+                className="inline-flex items-center px-5 py-2 text-base font-medium text-white bg-cyan-600 rounded-lg hover:bg-cyan-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-cyan-500 transition-colors duration-200 shadow-sm"
               >
                 <svg
                   className="w-5 h-5 mr-2"
@@ -129,28 +141,31 @@ const ProjectCard = ({
         </div>
       </div>
 
-      <div className="h-auto max-h-[400px] flex-1 rounded-2xl overflow-hidden relative">
+      <div
+        className="h-auto max-h-[400px] w-full flex-1 rounded-2xl overflow-hidden relative shadow-lg border border-gray-700" 
+      >
         <button
           onClick={prevImage}
-          className="absolute top-1/2 left-1 transform -translate-y-1/2 bg-black bg-opacity-50 text-white rounded-2xl "
+          className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-black bg-opacity-60 text-white p-2 rounded-full text-3xl hover:bg-opacity-80 transition-opacity z-10" 
         >
-       <IoChevronBackCircle />
+          <IoChevronBackCircle />
         </button>
 
-       <motion.img
-  variants={imageVariants}
-  initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true, amount: 0.2 }}
-  className="w-full h-full object-cover"
-  src={imageSrc[i]}
-  alt={`Image for ${title}`}
-/>
+        <motion.img
+          variants={imageVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="w-full h-full object-cover" 
+          src={imageSrc[i]}
+          alt={`Image for ${title}`}
+        />
+
         <button
           onClick={nextImage}
-          className="absolute top-1/2 right-1 transform -translate-y-1/2 bg-black bg-opacity-50 text-white rounded-2xl "
+          className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-black bg-opacity-60 text-white p-2 rounded-full text-3xl hover:bg-opacity-80 transition-opacity z-10"
         >
-         <IoChevronForwardCircle />
+          <IoChevronForwardCircle />
         </button>
       </div>
     </div>

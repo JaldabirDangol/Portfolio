@@ -103,14 +103,14 @@ const Skills = () => {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
-      className="w-full max-w-7xl mx-auto py-6"
+      className="w-full max-w-7xl mx-auto py-12 px-4 bg-gray-900 rounded-2xl shadow-lg mt-8"
     >
       <motion.h1
         variants={textVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="text-gray-200 text-4xl text-center"
+        className="text-white text-5xl md:text-6xl font-bold text-center mb-4"
       >
         Technical Skills
       </motion.h1>
@@ -120,7 +120,7 @@ const Skills = () => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="text-gray-200 text-xl text-center mt-2"
+        className="text-gray-300 text-lg md:text-xl text-center mt-2 mb-10"
       >
         Technologies and frameworks I work with
       </motion.p>
@@ -130,16 +130,18 @@ const Skills = () => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="flex justify-between gap-4 flex-wrap py-6"
+        className="flex justify-center gap-4 flex-wrap py-6 px-2 md:px-0 mb-8" 
       >
         {skillHeadings.map((item) => (
           <motion.button
             key={item.name}
             variants={buttonItemVariants}
             onClick={() => setSelected(item.name)}
-            className={`px-4 py-2 rounded-lg text-white ${
-              selected === item.name ? "bg-gray-700" : "bg-dark text-gray-800"
-            }`}
+            className={`px-6 py-2 rounded-full text-white font-medium transition-all duration-300 ease-in-out 
+              ${selected === item.name 
+                ? "bg-cyan-600 hover:bg-cyan-700 shadow-md" 
+                : "bg-gray-700 hover:bg-gray-600 border border-gray-600" 
+              } focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-cyan-500`}
           >
             {item.name}
           </motion.button>
@@ -151,7 +153,7 @@ const Skills = () => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mt-6"
+        className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 mt-6"
       >
         {filteredSkills.map((skill) => (
           <motion.div key={skill.name} variants={skillItemVariants}>
