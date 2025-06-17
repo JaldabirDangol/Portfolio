@@ -130,17 +130,17 @@ const Skills = () => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="flex justify-center gap-4 flex-wrap py-6 px-2 md:px-0 mb-8" 
+        className="flex justify-center gap-4 flex-wrap py-6 px-2 md:px-0 mb-8"
       >
         {skillHeadings.map((item) => (
           <motion.button
             key={item.name}
             variants={buttonItemVariants}
             onClick={() => setSelected(item.name)}
-            className={`px-6 py-2 rounded-full text-white font-medium transition-all duration-300 ease-in-out 
-              ${selected === item.name 
-                ? "bg-cyan-600 hover:bg-cyan-700 shadow-md" 
-                : "bg-gray-700 hover:bg-gray-600 border border-gray-600" 
+            className={`px-6 py-2 rounded-full text-white font-medium transition-all duration-300 ease-in-out
+              ${selected === item.name
+                ? "bg-cyan-600 hover:bg-cyan-700 shadow-md"
+                : "bg-gray-700 hover:bg-gray-600 border border-gray-600"
               } focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-cyan-500`}
           >
             {item.name}
@@ -149,10 +149,10 @@ const Skills = () => {
       </motion.div>
 
       <motion.div
+        key={selected} 
         variants={skillContainerVariants}
         initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
+        animate="visible" 
         className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 mt-6"
       >
         {filteredSkills.map((skill) => (
