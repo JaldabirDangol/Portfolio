@@ -56,7 +56,7 @@ const allSkills = [
 const filteredSkills = selected === "All Skills" ? allSkills  : 
 allSkills.filter(skill => skill.category === selected);
   return (
-    <div className='h-screen w-full max-w-7xl mx-auto py-6'>
+    <div className=' w-full max-w-7xl mx-auto py-6 '>
           <h1 className='text-gray-200 text-4xl text-center' > Technical Skills</h1>
         <p className='text-gray-200 text-xl text-center'>Technologies and frameworks I work with</p>
     

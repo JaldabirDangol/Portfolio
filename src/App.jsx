@@ -7,11 +7,9 @@ import Skills from './components/Skills'
 function App() {
 
   return (
-  <div className='flex flex-col p-6 bg-black w-full h-full'>
+  <div className='flex flex-col p-2 md:p-6 bg-black overflow-x-hidden max-w-screen h-full'>
 
-      <div className='flex justify-center w-full fixed top-4'>
         <Navbar/>
-      </div>
 
       <div id="About" className='w-full'>
         <HeroSection/>

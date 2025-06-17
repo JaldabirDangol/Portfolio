@@ -75,8 +75,8 @@ export const ContactMe = () => {
     <div className="max-w-7xl w-full p-4 mx-auto  mt-4 rounded-2xl py-6">
       <h1 className="text-gray-200 text-6xl text-center">Contact Me</h1>
 
-      <div className="w-full flex mt-4 gap-4">
-        <div className="w-1/2 p-4 rounded-2xl bg-dark-550 ">
+      <div className="w-full flex flex-col md:flex-row mt-4 gap-4">
+        <div className="md:w-1/2 w-full p-4 rounded-2xl bg-dark-550 ">
           <p className="pl-5 text-cyan-300">{success}</p>
           <form
             ref={form}
@@ -132,7 +132,7 @@ export const ContactMe = () => {
           </form>
         </div>
 
-        <div className="w-1/2 bg-dark-550 text-white p-4 rounded-2xl flex flex-col">
+        <div className="md:w-1/2 w-full mt-4 md:mt-0 bg-dark-550 text-white p-4 rounded-2xl flex flex-col">
           <h1 className="text-3xl py-4 px-2">Connect With Me</h1>
           {contactInfo.map((item, index) => (
             <div
@@ -141,9 +141,9 @@ export const ContactMe = () => {
               onClick={() => window.open(item.socialLink, "_blank")}
             >
               <div>{item.icon}</div>
-              <div>
+              <div className="w-full">
                 <p>{item.title}</p>
-                <p>{item.socialLink}</p>
+                <p className="truncate w-[80%]">{item.socialLink}</p>
               </div>
             </div>
           ))}

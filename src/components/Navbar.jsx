@@ -8,7 +8,7 @@ const Navbar = () => {
     { link: "Contact Me", section: "Contact" },
   ];
   return (
-    <div className="w-[90%] lg:w-[80%]  items-center flex  justify-between bg-dark-navbar p-4  rounded-4xl">
+  <div className="w-[90%] md:w-[80%] fixed top-4 left-1/2 transform -translate-x-1/2 flex items-center justify-between bg-dark-navbar p-3 md:p-4 rounded-4xl z-50">
       <div className="flex items-center">
         <p className="text-green-100 cursor-pointer">
           <code>&lt;JaldabirCodes/&gt;</code>
@@ -16,7 +16,7 @@ const Navbar = () => {
       </div>
 
       <div className="hidden md:flex">
-        <ul className="flex text-gray-200 gap-8 pl-4  ">
+        <ul className="flex text-gray-200 gap-4 lg:gap-8 pl-2  ">
           {links.map((link, index) => (
             <li
               key={index}
