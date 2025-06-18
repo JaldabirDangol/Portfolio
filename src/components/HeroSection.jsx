@@ -42,12 +42,12 @@ const HeroSection = () => {
    
     <div className='bg-gray-900 border border-gray-800 shadow-xl rounded-3xl max-w-7xl w-full mx-auto py-12 px-4 md:px-16 flex flex-col md:flex-row items-center justify-between mt-[80px]'>
 
-      <div className='flex lg:w-1/2 flex-col gap-4 md:pt-16 md:pb-16 text-center md:text-left'>
+      <div className='flex  xl:max-w-2xl flex-col gap-4 md:pt-4  text-center md:text-left'>
         <motion.h2
           variants={textVariants}
           initial="hidden"
           animate="visible"
-          className='text-gray-100 text-4xl md:text-5xl font-bold leading-tight mb-2'
+          className='text-gray-100  text-4xl lg:text-5xl font-bold leading-tight mb-2'
         >
           Hi, I'm Babu Jaldabir Dangol
         </motion.h2>
@@ -61,7 +61,7 @@ const HeroSection = () => {
           FullStack MERN Developer
         </motion.h3>
 
-        <div className="w-full block md:hidden max-w-[400px] md:max-w-[500px] h-auto mx-auto mb-6">
+        <div className="w-full block lg:hidden max-w-[400px] md:max-w-[500px] h-auto mx-auto mb-6">
           <motion.img
             variants={imageVariants}
             initial="hidden"
@@ -117,7 +117,7 @@ Open to internship and freelance opportunities let's build something great.
           </motion.button>
         </div>
 
-        <div className="flex justify-center md:justify-start gap-6 pt-8 pb-4"> 
+        <div className="flex justify-center md:justify-start gap-6 pt-8 "> 
           {
             connectLinks.map((item, index) => {
               return (
@@ -137,14 +137,14 @@ Open to internship and freelance opportunities let's build something great.
       </div>
 
    
-      <div className="w-full min-w-[300px] hidden md:block max-w-[500px] h-auto "> 
+      <div className="w-full min-w-[300px] hidden lg:block max-w-[500px] h-auto "> 
         <motion.img
           variants={imageVariants}
           initial="hidden"
           animate="visible"
           src={profileVector}
           alt="Profile Picture"
-          className="w-full h-auto object-contain rounded-xl shadow-lg" 
+          className="w-full h-auto object-contain rounded-xl shadow-lg md:-mt-[100px]" 
         />
       </div>
     </div>

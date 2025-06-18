@@ -46,7 +46,7 @@ const Navbar = () => {
         variants={textVariants}
         initial="hidden"
         animate="visible"
-        className="hidden md:flex"
+        className="hidden lg:flex"
       >
         <ul className="flex text-gray-200 gap-4 lg:gap-8 pl-2">
           {links.map((link, index) => (
@@ -94,7 +94,7 @@ const Navbar = () => {
 
         <Popover>
           <PopoverTrigger asChild>
-            <Button className="block md:hidden bg-gray-700 hover:bg-gray-600 active:bg-gray-500 
+            <Button className="block lg:hidden bg-gray-700 hover:bg-gray-600 active:bg-gray-500 
                                text-white p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 
                                focus:ring-offset-gray-950 focus:ring-cyan-500 transition-colors duration-200">
               <RxHamburgerMenu className="text-2xl" />
