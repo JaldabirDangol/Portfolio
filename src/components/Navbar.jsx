@@ -36,7 +36,7 @@ const Navbar = () => {
           variants={logoVariants}
           initial="hidden"
           animate="visible"
-          className="text-emerald-400 text-lg md:text-xl font-bold cursor-pointer hover:text-emerald-300 transition-colors duration-200"
+          className="text-emerald-400 sm:text-lg md:text-xl font-bold cursor-pointer hover:text-emerald-300 transition-colors duration-200"
         >
           <code>&lt;JaldabirCodes/&gt;</code>
         </motion.p>

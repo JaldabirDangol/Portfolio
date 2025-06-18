@@ -4,33 +4,6 @@
 @custom-variant dark (&:is(.dark *));
 
 
-
-/* Define your custom theme variables using @theme directive */
-@theme {
-  /* Original */
-  --color-dark: #100819;  
-  --color-dark-navbar: #0c0c0c;
-
-  --color-dark-550: #0e0e0e;
-  --color-deep-magenta: #151515;
- 
-
-  /* Vibrant Dark Backgrounds */
-  --color-vibrant-purple: #3D1E6D;
-  --color-indigo-night: #281C3E;
-
-  /* Modern Muted Grays */
-  --color-charcoal: #202020;
-  --color-slate-night: #2A2A30;
-
-  /* Gradient-Friendly Options */
-  --color-gradient-start: #100819;
-  --color-gradient-mid: #3D2E52;
-  --color-gradient-end: #5C3A7A;
-}
-
-
-
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

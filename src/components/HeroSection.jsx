@@ -1,4 +1,4 @@
-import vectorImg from "../assets/Illustration-Art-PNG-Photo-Image.png";
+import profileVector from "../assets/profile-icon.png"
 import { FaGithub, FaLinkedin, FaXTwitter } from 'react-icons/fa6';
 import { Link } from "react-scroll";
 import { motion } from "framer-motion"; 
@@ -42,7 +42,7 @@ const HeroSection = () => {
    
     <div className='bg-gray-900 border border-gray-800 shadow-xl rounded-3xl max-w-7xl w-full mx-auto py-12 px-4 md:px-16 flex flex-col md:flex-row items-center justify-between mt-[80px]'>
 
-      <div className='flex flex-col gap-4 md:pt-16 md:pb-16 text-center md:text-left'>
+      <div className='flex lg:w-1/2 flex-col gap-4 md:pt-16 md:pb-16 text-center md:text-left'>
         <motion.h2
           variants={textVariants}
           initial="hidden"
@@ -61,12 +61,12 @@ const HeroSection = () => {
           FullStack MERN Developer
         </motion.h3>
 
-        <div className="w-full block md:hidden max-w-[300px] md:max-w-[500px] h-auto mx-auto mb-6">
+        <div className="w-full block md:hidden max-w-[400px] md:max-w-[500px] h-auto mx-auto mb-6">
           <motion.img
             variants={imageVariants}
             initial="hidden"
             animate="visible"
-            src={vectorImg}
+            src={profileVector}
             alt="Profile Picture"
             className="w-full h-auto object-contain rounded-xl"
           />
@@ -78,10 +78,11 @@ const HeroSection = () => {
           initial="hidden"
           animate="visible"
         >
-          MERN stack developer focused on clean UI, performance, and real-world functionality.
-          Currently working on TypeScript and large-scale e-commerce projects.
-          I enjoy translating complex problems into efficient code and building applications that scale.
-          Always exploring new tools and best practices to improve developer experience and product quality.
+         MERN stack developer passionate about clean UI, high performance, and real-world functionality.
+Currently working with TypeScript on large-scale e-commerce projects.
+I love turning complex problems into efficient, scalable solutions.
+Always exploring new tools and best practices to enhance developer experience and product quality.
+Open to internship and freelance opportunities let's build something great.
         </motion.p>
 
         <div className="flex flex-wrap justify-center md:justify-start gap-4 md:pt-4"> 
@@ -136,12 +137,12 @@ const HeroSection = () => {
       </div>
 
    
-      <div className="w-full hidden md:block max-w-[500px] h-auto "> 
+      <div className="w-full min-w-[300px] hidden md:block max-w-[500px] h-auto "> 
         <motion.img
           variants={imageVariants}
           initial="hidden"
           animate="visible"
-          src={vectorImg}
+          src={profileVector}
           alt="Profile Picture"
           className="w-full h-auto object-contain rounded-xl shadow-lg" 
         />
