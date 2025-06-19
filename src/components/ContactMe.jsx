@@ -65,7 +65,7 @@ export const ContactMe = () => {
     },
     {
       title: "Twitter",
-      socialLink: "https://x.com/nepaltopup106",
+      socialLink: "https://x.com/jaldabirdangol",
       icon: (
         <FaXTwitter className="text-blue-400 text-4xl hover:scale-110 transition-transform" />
       ),

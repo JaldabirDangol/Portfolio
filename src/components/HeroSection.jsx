@@ -35,7 +35,7 @@ const HeroSection = () => {
   const connectLinks = [
     { link: "https://github.com/JaldabirDangol", icon: <FaGithub /> },
     { link: "https://www.linkedin.com/in/jaldabirdangol/", icon: <FaLinkedin /> },
-    { link: "https://x.com/nepaltopup106", icon: <FaXTwitter /> }
+    { link: "https://x.com/jaldabirdangol", icon: <FaXTwitter /> }
   ]
 
   return (
