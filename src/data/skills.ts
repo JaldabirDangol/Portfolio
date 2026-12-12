@@ -1,0 +1,36 @@
+import {
+  SiJavascript, SiTypescript, SiGo, SiHtml5, SiCss3, SiReact, SiNextdotjs, SiRedux,
+  SiTailwindcss, SiHtmx, SiNodedotjs, SiExpress, SiBun, SiSocketdotio, SiStrapi,
+  SiMongodb, SiPostgresql, SiRedis, SiPrisma, SiDrizzle, SiGit, SiGithub,
+  SiDocker, SiPostman, SiVercel, SiReactquery,
+} from "react-icons/si"
+import type { Skill } from "./types"
+
+export const skills: Skill[] = [
+  { name: "TypeScript", icon: SiTypescript, color: "text-blue-500", category: "Languages" },
+  { name: "JavaScript", icon: SiJavascript, color: "text-yellow-300", category: "Languages" },
+  { name: "Go", icon: SiGo, color: "text-cyan-400", category: "Languages" },
+  { name: "HTML", icon: SiHtml5, color: "text-orange-500", category: "Frontend" },
+  { name: "CSS", icon: SiCss3, color: "text-blue-400", category: "Frontend" },
+  { name: "React", icon: SiReact, color: "text-sky-400", category: "Frontend" },
+  { name: "Next.js", icon: SiNextdotjs, color: "text-white", category: "Frontend" },
+  { name: "TanStack", icon: SiReactquery, color: "text-red-400", category: "Frontend" },
+  { name: "Redux", icon: SiRedux, color: "text-purple-500", category: "Frontend" },
+  { name: "Tailwind CSS", icon: SiTailwindcss, color: "text-cyan-400", category: "Frontend" },
+  { name: "HTMX", icon: SiHtmx, color: "text-blue-300", category: "Frontend" },
+  { name: "Node.js", icon: SiNodedotjs, color: "text-green-600", category: "Backend" },
+  { name: "Express.js", icon: SiExpress, color: "text-gray-300", category: "Backend" },
+  { name: "Bun", icon: SiBun, color: "text-orange-100", category: "Backend" },
+  { name: "Socket.IO", icon: SiSocketdotio, color: "text-white", category: "Backend" },
+  { name: "Strapi", icon: SiStrapi, color: "text-indigo-400", category: "Backend" },
+  { name: "PostgreSQL", icon: SiPostgresql, color: "text-blue-600", category: "Databases" },
+  { name: "MongoDB", icon: SiMongodb, color: "text-green-500", category: "Databases" },
+  { name: "Redis", icon: SiRedis, color: "text-red-500", category: "Databases" },
+  { name: "Prisma", icon: SiPrisma, color: "text-teal-500", category: "Databases" },
+  { name: "Drizzle", icon: SiDrizzle, color: "text-lime-300", category: "Databases" },
+  { name: "Docker", icon: SiDocker, color: "text-sky-500", category: "Tools & Platform" },
+  { name: "Git", icon: SiGit, color: "text-orange-400", category: "Tools & Platform" },
+  { name: "GitHub", icon: SiGithub, color: "text-gray-100", category: "Tools & Platform" },
+  { name: "Postman", icon: SiPostman, color: "text-orange-500", category: "Tools & Platform" },
+  { name: "Vercel", icon: SiVercel, color: "text-white", category: "Tools & Platform" },
+]
