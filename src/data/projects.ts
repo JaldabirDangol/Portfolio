@@ -6,6 +6,9 @@ import minoArticles from "@/assets/mino-articles.jpg"
 import minoEditor from "@/assets/mino-article-edit.jpg"
 import minoBuilder from "@/assets/mino-builder.jpg"
 import minoMedia from "@/assets/mino-media.jpg"
+import newarixHome from "@/assets/newarix-home.jpg"
+import newarixDetail from "@/assets/newarix-detail.jpg"
+import newarixSchedule from "@/assets/newarix-schedule.jpg"
 import type { Project } from "./types"
 
 export const projects: Project[] = [
@@ -38,6 +41,7 @@ export const projects: Project[] = [
       "Unit tests with Vitest and end-to-end tests with Playwright",
     ],
     stack: ["TypeScript", "TanStack Start", "React 19", "Drizzle", "PostgreSQL", "Redis", "Tailwind"],
+    images: [newarixHome, newarixDetail, newarixSchedule],
     githubUrl: "https://github.com/JaldabirDangol/Newarix",
     liveUrl: "https://newarix.vercel.app",
   },
