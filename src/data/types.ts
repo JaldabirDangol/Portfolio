@@ -11,12 +11,18 @@ export interface Project {
   liveUrl?: string
 }
 
+/** "YYYY-MM" */
+export type YearMonth = `${number}-${string}`
+
 export interface ExperienceItem {
   role: string
   organization: string
-  type: "work" | "education"
-  start: string
-  end: string
+  lane: "work" | "study"
+  from: YearMonth
+  /** null while it is still going on */
+  to: YearMonth | null
+  /** `to` is a planned end date, such as a graduation */
+  expected?: boolean
   location?: string
   points: string[]
 }

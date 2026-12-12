@@ -39,17 +39,17 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="flex flex-col p-6 bg-gray-800 rounded-2xl flex-1 shadow-md border border-gray-700"
+        className="flex flex-col p-6 bg-stone-800 rounded-2xl flex-1 shadow-md border border-stone-700"
       >
-        <h2 className="text-3xl md:text-4xl text-blue-300 font-bold pt-2">{title}</h2>
-        <p className="text-cyan-400 font-medium mb-3">{tagline}</p>
-        <p className="text-gray-200">{description}</p>
+        <h2 className="text-3xl md:text-4xl text-stone-50 font-bold pt-2">{title}</h2>
+        <p className="text-marigold-400 font-medium mb-3">{tagline}</p>
+        <p className="text-stone-200">{description}</p>
 
         <ul className="flex flex-wrap gap-2 mt-4" aria-label="Tech stack">
           {stack.map((tech) => (
             <li
               key={tech}
-              className="text-xs font-medium px-3 py-1 rounded-full bg-gray-900 border border-gray-600 text-gray-200"
+              className="text-xs font-medium px-3 py-1 rounded-full bg-stone-900 border border-stone-600 text-stone-200"
             >
               {tech}
             </li>
@@ -58,8 +58,8 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
 
         {features.length > 0 && (
           <>
-            <p className="mt-4 font-semibold text-gray-100">Key Features:</p>
-            <ul className="list-disc list-inside space-y-1 text-gray-300">
+            <p className="mt-4 font-semibold text-stone-100">Key Features:</p>
+            <ul className="list-disc list-inside space-y-1 text-stone-300">
               {features.map((feature) => (
                 <li key={feature}>{feature}</li>
               ))}
@@ -73,7 +73,7 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2 text-base font-medium text-white bg-gray-700 rounded-lg hover:bg-gray-600 transition-colors duration-200 shadow-sm"
+              className="inline-flex items-center gap-2 px-5 py-2 text-base font-medium text-stone-50 bg-stone-700 rounded-lg hover:bg-stone-600 transition-colors duration-200 shadow-sm"
             >
               <FaGithub className="w-5 h-5" />
               GitHub
@@ -84,7 +84,7 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2 text-base font-medium text-white bg-cyan-600 rounded-lg hover:bg-cyan-700 transition-colors duration-200 shadow-sm"
+              className="inline-flex items-center gap-2 px-5 py-2 text-base font-medium text-stone-950 bg-marigold-400 rounded-lg hover:bg-marigold-300 transition-colors duration-200 shadow-sm"
             >
               <FiExternalLink className="w-5 h-5" />
               Live Demo
@@ -98,7 +98,7 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
-        className="min-h-[260px] max-h-[400px] w-full flex-1 rounded-2xl overflow-hidden relative shadow-lg border border-gray-700"
+        className="min-h-[260px] max-h-[400px] w-full flex-1 rounded-2xl overflow-hidden relative shadow-lg border border-stone-700"
       >
         {images.length > 0 ? (
           <>
@@ -108,14 +108,14 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
                 <button
                   onClick={prevImage}
                   aria-label="Previous image"
-                  className="absolute top-1/2 left-2 -translate-y-1/2 bg-black/60 text-white p-2 rounded-full text-3xl hover:bg-black/80 transition-colors z-10"
+                  className="absolute top-1/2 left-2 -translate-y-1/2 bg-black/60 text-stone-50 p-2 rounded-full text-3xl hover:bg-black/80 transition-colors z-10"
                 >
                   <IoChevronBackCircle />
                 </button>
                 <button
                   onClick={nextImage}
                   aria-label="Next image"
-                  className="absolute top-1/2 right-2 -translate-y-1/2 bg-black/60 text-white p-2 rounded-full text-3xl hover:bg-black/80 transition-colors z-10"
+                  className="absolute top-1/2 right-2 -translate-y-1/2 bg-black/60 text-stone-50 p-2 rounded-full text-3xl hover:bg-black/80 transition-colors z-10"
                 >
                   <IoChevronForwardCircle />
                 </button>
@@ -123,11 +123,11 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
             )}
           </>
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center gap-6 p-8 bg-gradient-to-br from-gray-800 via-gray-900 to-cyan-950">
-            <p className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-500 bg-clip-text text-transparent text-center">
+          <div className="w-full h-full flex flex-col items-center justify-center gap-6 p-8 bg-gradient-to-br from-stone-800 to-stone-900">
+            <p className="text-4xl md:text-5xl font-bold text-stone-100 text-center">
               {title}
             </p>
-            <p className="text-gray-400 text-center">{tagline}</p>
+            <p className="text-stone-400 text-center">{tagline}</p>
           </div>
         )}
       </motion.div>

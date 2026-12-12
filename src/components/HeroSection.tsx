@@ -13,7 +13,7 @@ const HeroSection = () => {
   const buttonVariants: Variants = {
     hidden: { opacity: 0, scale: 0.8 },
     visible: { opacity: 1, scale: 1, transition: { duration: 0.4, ease: 'easeOut' } }, 
-    hover: { scale: 1.05, boxShadow: "0 8px 15px rgba(0, 255, 255, 0.2)" }, 
+    hover: { scale: 1.05, boxShadow: "0 8px 15px rgba(242, 169, 59, 0.25)" }, 
     tap: { scale: 0.95 },
   };
 
@@ -40,14 +40,14 @@ const HeroSection = () => {
 
   return (
    
-    <div className='bg-gray-900 border border-gray-800 shadow-xl rounded-3xl max-w-7xl w-full mx-auto py-12 px-4 md:px-16 flex flex-col md:flex-row items-center justify-between mt-[80px]'>
+    <div className='bg-stone-900 border border-stone-800 shadow-xl rounded-3xl max-w-7xl w-full mx-auto py-12 px-4 md:px-16 flex flex-col md:flex-row items-center justify-between mt-[80px]'>
 
       <div className='flex  xl:max-w-2xl flex-col gap-4 md:pt-4  text-center md:text-left'>
         <motion.h2
           variants={textVariants}
           initial="hidden"
           animate="visible"
-          className='text-gray-100  text-4xl lg:text-5xl font-bold leading-tight mb-2'
+          className='text-stone-100  text-4xl lg:text-5xl font-bold leading-tight mb-2'
         >
           Hi, I'm Babu Jaldabir Dangol
         </motion.h2>
@@ -56,7 +56,7 @@ const HeroSection = () => {
           variants={textVariants}
           initial="hidden"
           animate="visible"
-          className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-purple-400 via-blue-400 to-cyan-400 text-transparent bg-clip-text mb-4"
+          className="text-3xl md:text-4xl font-extrabold text-marigold-400 mb-4"
         >
           Full-Stack Developer
         </motion.h3>
@@ -73,15 +73,14 @@ const HeroSection = () => {
         </div>
 
         <motion.p
-          className="text-gray-300 leading-relaxed text-base md:text-lg mb-6" 
+          className="text-stone-300 leading-relaxed text-base md:text-lg mb-6" 
           variants={textVariants}
           initial="hidden"
           animate="visible"
         >
-          Full-stack developer at Madeby_Nexora, building with TypeScript, React, Next.js, Node.js and Go.
-          I care about clean UI, high performance and real-world functionality, from real-time
-          collaboration apps to a self-hosted headless CMS. Always exploring new tools and better
-          ways to ship. Open to freelance work and collaborations, let's build something great.
+          I build web apps end to end, from the database to the interface. I work at Madeby_Nexora
+          on client projects in TypeScript, Next.js and Go. On my own I've built a headless CMS, a
+          real-time whiteboard and an anime tracker. Open to freelance projects.
         </motion.p>
 
         <div className="flex flex-wrap justify-center md:justify-start gap-4 md:pt-4"> 
@@ -91,10 +90,9 @@ const HeroSection = () => {
             animate="visible"
             whileHover="hover" 
             whileTap="tap"   
-            className="px-8 py-3 text-white text-lg rounded-full cursor-pointer 
-                       bg-gradient-to-r from-blue-600 to-purple-600 
-                       hover:from-blue-700 hover:to-purple-700 
-                       border border-blue-500 hover:border-blue-600 
+            className="px-8 py-3 text-stone-950 font-medium text-lg rounded-full cursor-pointer 
+                       bg-marigold-400 hover:bg-marigold-300 
+                       border border-marigold-400 hover:border-marigold-300 
                        shadow-xl transition-all duration-300 ease-in-out"
           >
             <Link smooth={true} spy={true} duration={500} offset={-100} to={'Contact'}> Contact </Link>
@@ -106,10 +104,9 @@ const HeroSection = () => {
             animate="visible"
             whileHover="hover"
             whileTap="tap"    
-            className="px-8 py-3 text-white text-lg rounded-full cursor-pointer 
-                       bg-gradient-to-r from-cyan-600 to-teal-600 
-                       hover:from-cyan-700 hover:to-teal-700 
-                       border border-cyan-500 hover:border-cyan-600 
+            className="px-8 py-3 text-stone-100 text-lg rounded-full cursor-pointer 
+                       bg-stone-800 hover:bg-stone-700 
+                       border border-stone-600 hover:border-stone-500 
                        shadow-xl transition-all duration-300 ease-in-out"
           >
             <Link smooth={true} spy={true} duration={500} offset={-100} to={'Projects'}> Projects </Link>
@@ -125,7 +122,7 @@ const HeroSection = () => {
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-cyan-400 text-4xl transition-colors duration-200"
+                  className="text-stone-400 hover:text-marigold-400 text-4xl transition-colors duration-200"
                 >
                   {item.icon}
                 </a>

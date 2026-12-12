@@ -2,7 +2,7 @@ import {
   SiJavascript, SiTypescript, SiGo, SiHtml5, SiCss3, SiReact, SiNextdotjs, SiRedux,
   SiTailwindcss, SiHtmx, SiNodedotjs, SiExpress, SiBun, SiSocketdotio, SiStrapi,
   SiMongodb, SiPostgresql, SiRedis, SiPrisma, SiDrizzle, SiGit, SiGithub,
-  SiDocker, SiPostman, SiVercel, SiReactquery,
+  SiDocker, SiPostman, SiReactquery,
 } from "react-icons/si"
 import type { Skill } from "./types"
 
@@ -32,5 +32,4 @@ export const skills: Skill[] = [
   { name: "Git", icon: SiGit, color: "text-orange-400", category: "Tools & Platform" },
   { name: "GitHub", icon: SiGithub, color: "text-gray-100", category: "Tools & Platform" },
   { name: "Postman", icon: SiPostman, color: "text-orange-500", category: "Tools & Platform" },
-  { name: "Vercel", icon: SiVercel, color: "text-white", category: "Tools & Platform" },
 ]

@@ -1,13 +1,14 @@
 import type { ExperienceItem } from "./types"
 
+/** Newest first. */
 export const experience: ExperienceItem[] = [
   {
     role: "Full-Stack Developer",
     organization: "Madeby_Nexora",
-    type: "work",
-    start: "Apr 2026",
-    end: "Present",
-    location: "Kathmandu, Nepal",
+    lane: "work",
+    from: "2026-04",
+    to: null,
+    location: "Kathmandu",
     points: [
       "Build and ship full-stack web apps for clients with TypeScript, Next.js and Go",
       "Build CMS-driven client websites and real-time features",
@@ -17,22 +18,25 @@ export const experience: ExperienceItem[] = [
   {
     role: "Frontend Developer Intern",
     organization: "Madeby_Nexora",
-    type: "work",
-    start: "Jan 2026",
-    end: "Apr 2026",
-    location: "Kathmandu, Nepal",
+    lane: "work",
+    from: "2026-01",
+    to: "2026-04",
+    location: "Kathmandu",
     points: [
       "Built responsive UIs in React and Next.js with Tailwind CSS",
       "Turned designs into reusable components and connected them to APIs",
     ],
   },
   {
-    role: "B.Sc. Computer Science & Information Technology",
+    role: "B.Sc. Computer Science & IT",
     organization: "Amrit Science Campus",
-    type: "education",
-    start: "2023",
-    end: "2027",
-    location: "Kathmandu, Nepal",
-    points: ["Studying data structures, algorithms, databases and software engineering"],
+    lane: "study",
+    from: "2023-01",
+    to: "2027-03",
+    expected: true,
+    location: "Kathmandu",
+    points: [
+      "Coursework in data structures & algorithms, operating systems, DBMS, network security and AI",
+    ],
   },
 ]

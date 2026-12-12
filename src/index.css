@@ -1,8 +1,21 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource-variable/schibsted-grotesk";
+@import "@fontsource-variable/martian-mono";
 
 @custom-variant dark (&:is(.dark *));
 
+
+@theme {
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Martian Mono Variable", ui-monospace, monospace;
+
+  /* Single accent: marigold, from the portrait's warm tones */
+  --color-marigold-300: #f8c878;
+  --color-marigold-400: #f2a93b;
+  --color-marigold-500: #e08e1b;
+  --color-marigold-600: #b86f0e;
+}
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -115,7 +128,15 @@
   * {
     @apply border-border outline-ring/50;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-stone-950 text-stone-100 font-sans antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-marigold-400;
   }
 }

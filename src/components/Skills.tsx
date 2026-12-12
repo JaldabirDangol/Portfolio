@@ -49,14 +49,14 @@ const Skills = () => {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
-      className="w-full max-w-7xl mx-auto py-12 px-4 bg-gray-900 rounded-2xl shadow-lg mt-8"
+      className="w-full max-w-7xl mx-auto py-12 px-4 bg-stone-900 rounded-2xl shadow-lg mt-8"
     >
       <motion.h1
         variants={textVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="text-white text-5xl md:text-6xl font-bold text-center mb-4"
+        className="text-stone-50 text-5xl md:text-6xl font-bold text-center mb-4"
       >
         Technical Skills
       </motion.h1>
@@ -66,7 +66,7 @@ const Skills = () => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="text-gray-300 text-lg md:text-xl text-center mt-2 mb-10"
+        className="text-stone-300 text-lg md:text-xl text-center mt-2 mb-10"
       >
         Technologies and frameworks I work with
       </motion.p>
@@ -83,11 +83,11 @@ const Skills = () => {
             key={name}
             variants={buttonItemVariants}
             onClick={() => setSelected(name)}
-            className={`px-6 py-2 rounded-full text-white font-medium transition-all duration-300 ease-in-out ${
+            className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ease-in-out ${
               selected === name
-                ? "bg-cyan-600 hover:bg-cyan-700 shadow-md"
-                : "bg-gray-700 hover:bg-gray-600 border border-gray-600"
-            } focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-cyan-500`}
+                ? "bg-marigold-400 text-stone-950 hover:bg-marigold-300 shadow-md"
+                : "bg-stone-700 text-stone-100 hover:bg-stone-600 border border-stone-600"
+            } focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-stone-900 focus:ring-marigold-400`}
           >
             {name}
           </motion.button>

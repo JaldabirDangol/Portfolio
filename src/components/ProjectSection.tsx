@@ -9,15 +9,15 @@ const textVariants: Variants = {
 
 const ProjectSection = () => {
   return (
-    <div className="py-12 px-4 text-white max-w-7xl mx-auto flex flex-col bg-gray-900 rounded-2xl shadow-lg mt-8">
-      <hr className="h-[2px] bg-gray-700 w-full mb-8" />
+    <div className="py-12 px-4 text-stone-50 max-w-7xl mx-auto flex flex-col bg-stone-900 rounded-2xl shadow-lg mt-8">
+      <hr className="border-stone-700 w-full mb-8" />
 
       <motion.h1
         variants={textVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-500 bg-clip-text text-transparent text-center mb-4"
+        className="text-5xl md:text-6xl font-bold text-stone-50 text-center mb-4"
       >
         Recent Work
       </motion.h1>
@@ -27,7 +27,7 @@ const ProjectSection = () => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
-        className="text-gray-300 text-lg text-center mb-10"
+        className="text-stone-300 text-lg text-center mb-10"
       >
         A collection of projects I have worked on.
       </motion.p>

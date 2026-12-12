@@ -1,12 +1,30 @@
-# React + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal site of Babu Jaldabir Dangol: [babujaldabirdangol.com.np](https://www.babujaldabirdangol.com.np/)
 
-Currently, two official plugins are available:
+Built with React 19, TypeScript, Vite, Tailwind CSS v4 and Motion. The contact form sends mail through EmailJS.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Run it
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The contact form needs these variables in `.env`:
+
+```
+VITE_EMAILJS_SERVICE_ID=
+VITE_EMAILJS_TEMPLATE_ID=
+VITE_EMAILJS_PUBLIC_KEY=
+```
+
+## Edit the content
+
+All content lives in `src/data/`:
+
+- `experience.ts`: jobs and studies, newest first. Dates are `YYYY-MM`; set `to: null` for a current role.
+- `projects.ts`: projects. Add screenshots to `src/assets/` and list them in `images`.
+- `skills.ts`: skills, grouped by category.
+
+`npm run build` type-checks and builds to `dist/`.
