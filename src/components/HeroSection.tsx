@@ -58,7 +58,7 @@ const HeroSection = () => {
           animate="visible"
           className="text-3xl md:text-4xl font-extrabold text-marigold-400 mb-4"
         >
-          Full-Stack Developer
+          Full-Stack Developer & DevOps
         </motion.h3>
 
         <div className="w-full block lg:hidden max-w-[400px] md:max-w-[500px] h-auto mx-auto mb-6">
@@ -80,7 +80,8 @@ const HeroSection = () => {
         >
           I build web apps end to end, from the database to the interface. I work at Madeby_Nexora
           on client projects in TypeScript, Next.js and Go. On my own I've built a headless CMS, a
-          real-time whiteboard and an anime tracker. Open to freelance projects.
+          real-time whiteboard and an anime tracker. I also ship what I build: Docker images, CI/CD
+          with GitHub Actions, and deploys to AWS and Dokploy servers. Open to freelance projects.
         </motion.p>
 
         <div className="flex flex-wrap justify-center md:justify-start gap-4 md:pt-4"> 
