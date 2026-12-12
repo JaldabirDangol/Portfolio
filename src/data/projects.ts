@@ -1,6 +1,11 @@
 import fb1 from "@/assets/fb1.jpg"
 import fb2 from "@/assets/fb2.jpg"
 import fb3 from "@/assets/fb3.jpg"
+import minoDashboard from "@/assets/mino-dashboard.jpg"
+import minoArticles from "@/assets/mino-articles.jpg"
+import minoEditor from "@/assets/mino-article-edit.jpg"
+import minoBuilder from "@/assets/mino-builder.jpg"
+import minoMedia from "@/assets/mino-media.jpg"
 import type { Project } from "./types"
 
 export const projects: Project[] = [
@@ -17,6 +22,7 @@ export const projects: Project[] = [
       "Per-site roles, \"own entries only\" rules, draft & publish workflow",
     ],
     stack: ["Go", "chi", "PostgreSQL", "pgx", "HTMX", "Alpine.js", "Tailwind", "Docker"],
+    images: [minoDashboard, minoArticles, minoEditor, minoBuilder, minoMedia],
     githubUrl: "https://github.com/JaldabirDangol/mino",
   },
   {

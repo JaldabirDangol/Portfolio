@@ -102,7 +102,7 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
       >
         {images.length > 0 ? (
           <>
-            <img className="w-full h-full object-cover" src={images[i]} alt={`Screenshot ${i + 1} of ${title}`} />
+            <img className="w-full h-full object-cover object-left-top" src={images[i]} alt={`Screenshot ${i + 1} of ${title}`} />
             {images.length > 1 && (
               <>
                 <button
