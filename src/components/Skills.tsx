@@ -17,14 +17,11 @@ const outerDivVariants: Variants = {
   visible: { opacity: 1, x: 0, transition: { duration: 0.6, ease: "easeOut" } },
 }
 
-const buttonContainerVariants: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
-}
-
+// Each button animates itself (staggered by index) so a button added later
+// can never be left in the hidden state.
 const buttonItemVariants: Variants = {
   hidden: { opacity: 0, y: 10 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
+  visible: (i: number) => ({ opacity: 1, y: 0, transition: { duration: 0.4, delay: i * 0.08 } }),
 }
 
 const skillContainerVariants: Variants = {
@@ -71,17 +68,15 @@ const Skills = () => {
         Technologies and frameworks I work with
       </motion.p>
 
-      <motion.div
-        variants={buttonContainerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="flex justify-center gap-4 flex-wrap py-6 px-2 md:px-0 mb-8"
-      >
-        {filters.map((name) => (
+      <div className="flex justify-center gap-4 flex-wrap py-6 px-2 md:px-0 mb-8">
+        {filters.map((name, i) => (
           <motion.button
             key={name}
+            custom={i}
             variants={buttonItemVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
             onClick={() => setSelected(name)}
             className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ease-in-out ${
               selected === name
@@ -92,7 +87,7 @@ const Skills = () => {
             {name}
           </motion.button>
         ))}
-      </motion.div>
+      </div>
 
       <motion.div
         key={selected}
