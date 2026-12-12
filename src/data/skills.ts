@@ -2,8 +2,10 @@ import {
   SiJavascript, SiTypescript, SiGo, SiHtml5, SiCss3, SiReact, SiNextdotjs, SiRedux,
   SiTailwindcss, SiHtmx, SiNodedotjs, SiExpress, SiBun, SiSocketdotio, SiStrapi,
   SiMongodb, SiPostgresql, SiRedis, SiPrisma, SiDrizzle, SiGit, SiGithub,
-  SiDocker, SiPostman, SiReactquery,
+  SiDocker, SiPostman, SiReactquery, SiGithubactions, SiAmazonec2, SiLinux,
+  SiTraefikproxy, SiCaddy,
 } from "react-icons/si"
+import { FaServer } from "react-icons/fa6"
 import type { Skill } from "./types"
 
 export const skills: Skill[] = [
@@ -28,7 +30,13 @@ export const skills: Skill[] = [
   { name: "Redis", icon: SiRedis, color: "text-red-500", category: "Databases" },
   { name: "Prisma", icon: SiPrisma, color: "text-teal-500", category: "Databases" },
   { name: "Drizzle", icon: SiDrizzle, color: "text-lime-300", category: "Databases" },
-  { name: "Docker", icon: SiDocker, color: "text-sky-500", category: "Tools & Platform" },
+  { name: "Docker", icon: SiDocker, color: "text-sky-500", category: "DevOps" },
+  { name: "GitHub Actions", icon: SiGithubactions, color: "text-blue-400", category: "DevOps" },
+  { name: "AWS EC2", icon: SiAmazonec2, color: "text-orange-400", category: "DevOps" },
+  { name: "Linux", icon: SiLinux, color: "text-yellow-200", category: "DevOps" },
+  { name: "Dokploy", icon: FaServer, color: "text-stone-200", category: "DevOps" },
+  { name: "Traefik", icon: SiTraefikproxy, color: "text-cyan-300", category: "DevOps" },
+  { name: "Caddy", icon: SiCaddy, color: "text-teal-400", category: "DevOps" },
   { name: "Git", icon: SiGit, color: "text-orange-400", category: "Tools & Platform" },
   { name: "GitHub", icon: SiGithub, color: "text-gray-100", category: "Tools & Platform" },
   { name: "Postman", icon: SiPostman, color: "text-orange-500", category: "Tools & Platform" },

@@ -32,6 +32,7 @@ export const skillCategories = [
   "Frontend",
   "Backend",
   "Databases",
+  "DevOps",
   "Tools & Platform",
 ] as const
 
