@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-12T10:57:59.673Z",
         "reason": "Claude: printed A4 resume; 8.6–9.6pt body is standard print size, not screen UI"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "resume/resume.html"
+        ],
+        "createdAt": "2026-12-12T11:07:44.789Z",
+        "reason": "Claude: user asked to match a LaTeX resume reference; ~1.2 leading is LaTeX's default for a dense one-page print resume"
       }
     ]
   }
