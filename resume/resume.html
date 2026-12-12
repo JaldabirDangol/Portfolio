@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Babu Jaldabir Dangol — Resume</title>
+<!-- Source of public/resume.pdf. Edit this file, then run `npm run resume`. -->
+<style>
+  @font-face {
+    font-family: "Schibsted Grotesk";
+    src: url("../node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+    font-weight: 400 900;
+  }
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.34;
+    color: #1c1917;
+  }
+  a { color: inherit; text-decoration: none; }
+  header { text-align: center; margin-bottom: 9pt; }
+  h1 { font-size: 21pt; font-weight: 700; letter-spacing: -0.01em; }
+  .role { font-size: 10.5pt; color: #57534e; margin-top: 1pt; }
+  .contact { margin-top: 2pt; font-size: 9pt; color: #44403c; }
+  .contact span + span::before { content: "·"; margin: 0 6pt; color: #a8a29e; }
+  h2 {
+    font-size: 9.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em;
+    color: #8a5208; border-bottom: 0.75pt solid #d6d3d1; padding-bottom: 2pt; margin: 10pt 0 5pt;
+  }
+  .summary { color: #292524; }
+  .item { margin-bottom: 6pt; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .title { font-weight: 700; }
+  .sub { color: #57534e; }
+  .when { font-size: 8.8pt; color: #57534e; white-space: nowrap; }
+  .stack { font-size: 8.6pt; color: #78716c; }
+  ul { margin: 2pt 0 0 12pt; }
+  li { margin-bottom: 1pt; }
+  li::marker { color: #a8a29e; }
+  .skills { display: grid; grid-template-columns: 6.6em 1fr; row-gap: 2pt; column-gap: 8pt; }
+  .skills dt { font-weight: 700; }
+  .link { color: #8a5208; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Babu Jaldabir Dangol</h1>
+  <p class="role">Full-Stack Developer &amp; DevOps</p>
+  <p class="contact">
+    <span>Kathmandu, Nepal</span>
+    <span>+977 984 042 5074</span>
+    <span><a href="mailto:jaldabirdangol2@gmail.com">jaldabirdangol2@gmail.com</a></span>
+  </p>
+  <p class="contact">
+    <span><a href="https://www.babujaldabirdangol.com.np">babujaldabirdangol.com.np</a></span>
+    <span><a href="https://github.com/JaldabirDangol">github.com/JaldabirDangol</a></span>
+    <span><a href="https://www.linkedin.com/in/jaldabirdangol/">linkedin.com/in/jaldabirdangol</a></span>
+  </p>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p class="summary">
+    Full-stack developer building web apps end to end in TypeScript, React, Next.js, Node.js and Go,
+    and shipping them with Docker, CI/CD and self-managed servers. Final-year B.Sc. CSIT student.
+  </p>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div class="item">
+    <div class="row"><span><span class="title">Full-Stack Developer</span> · <span class="sub">Madeby_Nexora, Kathmandu</span></span><span class="when">Apr 2026 – Present</span></div>
+    <ul>
+      <li>Build and ship full-stack web apps for clients with TypeScript, Next.js and Go</li>
+      <li>Build CMS-driven client websites and real-time features</li>
+      <li>Work across the frontend, APIs, databases and deployment</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="row"><span><span class="title">Frontend Developer Intern</span> · <span class="sub">Madeby_Nexora, Kathmandu</span></span><span class="when">Jan 2026 – Apr 2026</span></div>
+    <ul>
+      <li>Built responsive UIs in React and Next.js with Tailwind CSS</li>
+      <li>Turned designs into reusable components and connected them to APIs</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  <div class="item">
+    <div class="row"><span><span class="title">Mino</span> · <span class="sub">self-hosted, multi-site headless CMS</span></span><a class="when link" href="https://github.com/JaldabirDangol/mino">GitHub</a></div>
+    <ul>
+      <li>One install manages many websites from one admin panel and one PostgreSQL database; a single 15 MB Go binary using about 30 MB of memory</li>
+      <li>Content-Type Builder with 12 field types and safe schema migrations; Strapi-style REST API; S3 media storage, per-site roles and draft &amp; publish</li>
+    </ul>
+    <p class="stack">Go, chi, PostgreSQL, HTMX, Alpine.js, Tailwind CSS, Docker</p>
+  </div>
+  <div class="item">
+    <div class="row"><span><span class="title">Newarix</span> · <span class="sub">anime &amp; manga discovery and tracker</span></span><a class="when link" href="https://newarix.vercel.app">newarix.vercel.app</a></div>
+    <ul>
+      <li>Weekly airing schedule, search, and episode/chapter tracking with lists, history and favorites</li>
+      <li>Built-in manga reader on the MangaDex API; Redis caching, JWT sessions and a strict CSP</li>
+      <li>Unit tests with Vitest and end-to-end tests with Playwright</li>
+    </ul>
+    <p class="stack">TypeScript, TanStack Start, React 19, Drizzle, PostgreSQL, Redis</p>
+  </div>
+  <div class="item">
+    <div class="row"><span><span class="title">Collaborative Whiteboard</span> · <span class="sub">real-time multiplayer canvas</span></span><a class="when link" href="https://whiteboard-collaboration.vercel.app">whiteboard-collaboration.vercel.app</a></div>
+    <ul>
+      <li>Live multi-user drawing synced with Yjs CRDTs, rendered with Konva; Express 5 + Prisma backend with JWT auth</li>
+    </ul>
+    <p class="stack">TypeScript, Next.js, Yjs, Konva, Express, Prisma, PostgreSQL</p>
+  </div>
+  <div class="item">
+    <div class="row"><span><span class="title">Facebook Clone</span> · <span class="sub">full-stack social network</span></span><a class="when link" href="https://facebook-clone-8wcd.onrender.com">Live demo</a></div>
+    <ul>
+      <li>Real-time chat and notifications with Socket.IO; posts, likes, comments, friends and suggestions</li>
+    </ul>
+    <p class="stack">React, Node.js, Express, MongoDB, Socket.IO</p>
+  </div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>TypeScript, JavaScript, Go, SQL, C, C++</dd>
+    <dt>Frontend</dt><dd>React, Next.js, TanStack Start, Redux, Tailwind CSS, HTMX</dd>
+    <dt>Backend</dt><dd>Node.js, Express, Bun, Socket.IO, Strapi, REST APIs</dd>
+    <dt>Databases</dt><dd>PostgreSQL, MongoDB, Redis, Prisma, Drizzle</dd>
+    <dt>DevOps</dt><dd>Docker, GitHub Actions, AWS (EC2, S3), Linux, Dokploy</dd>
+    <dt>Tools</dt><dd>Git, GitHub, Postman, Vitest, Playwright</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="item">
+    <div class="row"><span><span class="title">B.Sc. Computer Science &amp; Information Technology</span> · <span class="sub">Amrit Campus, Kathmandu</span></span><span class="when">Jan 2023 – Mar 2027 (expected)</span></div>
+    <p class="sub">CGPA 3.24 · Coursework: data structures &amp; algorithms, operating systems, DBMS, network security, AI</p>
+  </div>
+  <div class="item">
+    <div class="row"><span><span class="title">NEB, Computer Science</span> · <span class="sub">Amarjyoti Technical School, Nuwakot</span></span><span class="when">May 2018 – Sep 2020</span></div>
+    <p class="sub">80%</p>
+  </div>
+</section>
+</body>
+</html>

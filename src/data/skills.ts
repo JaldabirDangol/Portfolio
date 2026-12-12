@@ -3,7 +3,7 @@ import {
   SiTailwindcss, SiHtmx, SiNodedotjs, SiExpress, SiBun, SiSocketdotio, SiStrapi,
   SiMongodb, SiPostgresql, SiRedis, SiPrisma, SiDrizzle, SiGit, SiGithub,
   SiDocker, SiPostman, SiReactquery, SiGithubactions, SiAmazonec2, SiLinux,
-  SiTraefikproxy, SiAmazons3,
+  SiAmazons3,
 } from "react-icons/si"
 import { FaServer } from "react-icons/fa6"
 import type { Skill } from "./types"
@@ -35,7 +35,6 @@ export const skills: Skill[] = [
   { name: "AWS EC2", icon: SiAmazonec2, color: "text-orange-400", category: "DevOps" },
   { name: "Linux", icon: SiLinux, color: "text-yellow-200", category: "DevOps" },
   { name: "Dokploy", icon: FaServer, color: "text-stone-200", category: "DevOps" },
-  { name: "Traefik", icon: SiTraefikproxy, color: "text-cyan-300", category: "DevOps" },
   { name: "AWS S3", icon: SiAmazons3, color: "text-red-400", category: "DevOps" },
   { name: "Git", icon: SiGit, color: "text-orange-400", category: "Tools & Platform" },
   { name: "GitHub", icon: SiGithub, color: "text-gray-100", category: "Tools & Platform" },
