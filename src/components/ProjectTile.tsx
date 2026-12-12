@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react"
-import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react"
+import { useEffect, useRef, useState } from "react"
+import { AnimatePresence, motion, useInView, useReducedMotion, type Variants } from "motion/react"
 import { FaGithub } from "react-icons/fa6"
 import { FiArrowUpRight, FiExternalLink } from "react-icons/fi"
 import type { Project } from "@/data/types"
@@ -29,11 +29,21 @@ const ProjectTile = ({ project, index, featured = false, className, onOpen }: Pr
   const reduceMotion = useReducedMotion()
   const [slide, setSlide] = useState(0)
   const [hovered, setHovered] = useState(false)
+  const ref = useRef<HTMLElement>(null)
+  const onScreen = useInView(ref, { amount: 0.3 })
+  const [tabVisible, setTabVisible] = useState(() => document.visibilityState === "visible")
+  useEffect(() => {
+    const update = () => setTabVisible(document.visibilityState === "visible")
+    document.addEventListener("visibilitychange", update)
+    return () => document.removeEventListener("visibilitychange", update)
+  }, [])
   const number = String(index + 1).padStart(2, "0")
   const chips = stack.slice(0, featured ? 6 : 4)
 
   // The feature tile cycles on its own; the others cycle while hovered.
-  const cycling = images.length > 1 && !reduceMotion && (featured ? !hovered : hovered)
+  // Never cycle off screen or in a background tab: each change decodes a new image.
+  const cycling =
+    images.length > 1 && !reduceMotion && onScreen && tabVisible && (featured ? !hovered : hovered)
   useEffect(() => {
     if (!cycling) return
     const id = setInterval(() => setSlide((s) => (s + 1) % images.length), featured ? SLIDE_MS : 1600)
@@ -42,6 +52,7 @@ const ProjectTile = ({ project, index, featured = false, className, onOpen }: Pr
 
   return (
     <motion.article
+      ref={ref}
       custom={index}
       variants={tileVariants}
       initial="hidden"
@@ -67,6 +78,7 @@ const ProjectTile = ({ project, index, featured = false, className, onOpen }: Pr
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.8 }}
+              decoding="async"
               className="absolute inset-0 h-full w-full object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.03]"
             />
           </AnimatePresence>

@@ -31,7 +31,7 @@ const Navbar = () => {
   return (
    
     <div className="w-[95%] md:w-[80%] fixed top-4 left-1/2 transform -translate-x-1/2 flex items-center justify-between 
-                    bg-stone-950/80 backdrop-blur-lg border border-stone-800 p-3 md:p-4 rounded-full shadow-2xl z-50">
+                    bg-stone-950/90 backdrop-blur-sm border border-stone-800 p-3 md:p-4 rounded-full shadow-2xl z-50">
       <div className="flex items-center">
         <motion.p
           variants={logoVariants}

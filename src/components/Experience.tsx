@@ -131,17 +131,14 @@ const TenureBar = ({ org }: { org: Organization }) => {
               />
               {current && inView && (
                 <motion.span
-                  className="absolute -right-0.5 top-1/2 size-3 -translate-y-1/2 rounded-full bg-marigold-300"
+                  className="absolute -right-0.5 top-1/2 size-3 -translate-y-1/2"
                   initial={{ scale: 0 }}
-                  animate={{
-                    scale: 1,
-                    boxShadow: ["0 0 0 0 rgba(242,169,59,0.6)", "0 0 0 9px rgba(242,169,59,0)"],
-                  }}
-                  transition={{
-                    scale: { delay: 0.2 + i * 0.7 + 0.8, duration: 0.3 },
-                    boxShadow: { duration: 1.8, repeat: Infinity, delay: 1.8 },
-                  }}
-                />
+                  animate={{ scale: 1 }}
+                  transition={{ delay: 0.2 + i * 0.7 + 0.8, duration: 0.3 }}
+                >
+                  <span className="absolute inset-0 rounded-full bg-marigold-400/60 animate-ping [animation-duration:1.8s] motion-reduce:hidden" />
+                  <span className="absolute inset-0 rounded-full bg-marigold-300" />
+                </motion.span>
               )}
             </div>
           )

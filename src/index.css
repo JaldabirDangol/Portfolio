@@ -128,11 +128,6 @@
   * {
     @apply border-border outline-ring/50;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
-  }
   body {
     @apply bg-stone-950 text-stone-100 font-sans antialiased;
   }
