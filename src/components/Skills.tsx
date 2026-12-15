@@ -45,7 +45,7 @@ const Skills = () => {
       variants={outerDivVariants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: true }}
       className="w-full max-w-7xl mx-auto py-12 px-4 bg-stone-900 rounded-2xl shadow-lg mt-8"
     >
       <motion.h1
